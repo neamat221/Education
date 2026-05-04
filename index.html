@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIU Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+         :root {
+            --navy: #1a1f6e;
+            --navy-dark: #12175a;
+            --navy-light: #252c8a;
+            --accent: #4f9cf9;
+            --accent2: #7c3aed;
+            --green: #10b981;
+            --red: #ef4444;
+            --gold: #f59e0b;
+            --bg: #f0f4ff;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --sidebar-w: 230px;
+            --shadow: 0 4px 24px rgba(26, 31, 110, 0.10);
+            --radius: 14px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+        /* ── SIDEBAR ── */
+        
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 100;
+            box-shadow: 4px 0 24px rgba(26, 31, 110, 0.18);
+            transition: transform .3s;
+        }
+        
+        .sidebar-logo {
+            padding: 22px 18px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #4f9cf9, #7c3aed);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        
+        .logo-text {
+            line-height: 1.15;
+        }
+        
+        .logo-text .t1 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .logo-text .t2 {
+            font-size: 10px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 12px 0;
+            overflow-y: auto;
+        }
+        
+        .sidebar-nav::-webkit-scrollbar {
+            width: 3px;
+        }
+        
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 18px;
+            color: rgba(255, 255, 255, 0.65);
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all .2s;
+            user-select: none;
+            position: relative;
+        }
+        
+        .nav-item:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.07);
+            border-left-color: rgba(79, 156, 249, 0.5);
+        }
+        
+        .nav-item.active {
+            color: #fff;
+            background: rgba(79, 156, 249, 0.18);
+            border-left-color: var(--accent);
+        }
+        
+        .nav-item .nav-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .nav-item .nav-arrow {
+            margin-left: auto;
+            font-size: 11px;
+            transition: transform .2s;
+        }
+        
+        .nav-item.open .nav-arrow {
+            transform: rotate(90deg);
+        }
+        
+        .nav-sub {
+            display: none;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 4px 0;
+        }
+        
+        .nav-sub.open {
+            display: block;
+        }
+        
+        .nav-sub .nav-item {
+            padding-left: 48px;
+            font-size: 13px;
+        }
+        /* ── TOPBAR ── */
+        
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-w);
+            right: 0;
+            height: 58px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            z-index: 90;
+            box-shadow: 0 2px 12px rgba(26, 31, 110, 0.06);
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--navy);
+            padding: 4px;
+        }
+        
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .user-info {
+            text-align: right;
+        }
+        
+        .user-info .name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        
+        .user-info .id {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--navy), var(--accent2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        /* ── MAIN ── */
+        
+        .main {
+            margin-left: var(--sidebar-w);
+            margin-top: 58px;
+            padding: 30px 28px;
+            flex: 1;
+            min-height: calc(100vh - 58px);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            margin-bottom: 24px;
+        }
+        
+        .page-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        
+        .page-header p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        /* ── STAT CARDS ── */
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        
+        .stat-card {
+            background: var(--navy);
+            border-radius: var(--radius);
+            padding: 22px 22px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(26, 31, 110, 0.25);
+        }
+        
+        .stat-card .label {
+            font-size: 13px;
+            font-weight: 500;
+            opacity: .75;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            font-size: 26px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.5px;
+        }
+        
+        .stat-card.green {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+        
+        .stat-card.red {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+        }
+        
+        .stat-card.gold {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+        }
+        /* ── SECTION CARD ── */
+        
+        .section-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        /* ── ROUTINE ── */
+        
+        .routine-empty {
+            text-align: center;
+            padding: 36px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .routine-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .routine-table th {
+            background: var(--bg);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        
+        .routine-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        
+        .routine-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .routine-table tr:hover td {
+            background: var(--bg);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .badge-blue {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .badge-green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-purple {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+        
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        /* ── CHART ── */
+        
+        .chart-wrap {
+            position: relative;
+            height: 300px;
+        }
+        /* ── PROFILE ── */
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 24px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            border-radius: var(--radius);
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .profile-info .pname {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .profile-info .pid {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            opacity: .7;
+            margin-top: 2px;
+        }
+        
+        .profile-info .pdept {
+            font-size: 14px;
+            opacity: .85;
+            margin-top: 6px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .info-item label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+        
+        .info-item p {
+            font-size: 14px;
+            color: var(--text);
+            margin-top: 3px;
+            font-weight: 500;
+        }
+        /* ── PAYMENT LEDGER ── */
+        
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .payment-table th {
+            background: var(--navy);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 12px 16px;
+            text-align: left;
+        }
+        
+        .payment-table th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .payment-table th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .payment-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        
+        .payment-table tr:hover td {
+            background: var(--bg);
+        }
+        /* ── RESULT TABLE ── */
+        
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .result-table th {
+            background: var(--bg);
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        
+        .result-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        
+        .result-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .gpa-chip {
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* ── REGISTERED COURSE ── */
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        
+        .course-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            transition: all .2s;
+        }
+        
+        .course-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(79, 156, 249, 0.12);
+        }
+        
+        .course-card .ccode {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .course-card .cname {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 4px;
+            color: var(--navy);
+        }
+        
+        .course-card .cmeta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+        /* ── TABS ── */
+        
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            padding: 9px 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all .2s;
+        }
+        
+        .tab-btn.active {
+            color: var(--navy);
+            border-bottom-color: var(--navy);
+            font-weight: 700;
+        }
+        
+        .tab-panel {
+            display: none;
+        }
+        
+        .tab-panel.active {
+            display: block;
+        }
+        /* ── FORM FIELDS ── */
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            background: #fff;
+            color: var(--text);
+            transition: border-color .2s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .btn-primary {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+        /* ── NOTIFICATION TOAST ── */
+        
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--navy);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all .35s cubic-bezier(.34, 1.56, .64, 1);
+            z-index: 999;
+            max-width: 320px;
+        }
+        
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        /* ── LIVE RESULT MARQUEE ── */
+        
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: #dc2626;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1
+            }
+            50% {
+                opacity: .3
+            }
+        }
+        /* ── WAIVER ── */
+        
+        .waiver-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .waiver-stat:last-child {
+            border-bottom: none;
+        }
+        
+        .waiver-stat .wlabel {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .waiver-stat .wvalue {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* ── FOOTER ── */
+        
+        .portal-footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+        /* ── RESPONSIVE ── */
+        
+        @media(max-width:900px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media(max-width:650px) {
+             :root {
+                --sidebar-w: 0px;
+            }
+            .sidebar {
+                transform: translateX(-230px);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+                width: 230px;
+            }
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .main {
+                padding: 16px;
+            }
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+            border-radius: 6px;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0
+            }
+            100% {
+                background-position: -200% 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">D</div>
+            <div class="logo-text">
+                <div class="t1">Daffodil</div>
+                <div class="t2">International University</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span> Dashboard
+            </div>
+            <div class="nav-item" data-page="profile">
+                <span class="nav-icon">👤</span> Student Profile
+            </div>
+            <div class="nav-item" data-page="payment">
+                <span class="nav-icon">💳</span> Payment Ledger
+            </div>
+            <div class="nav-item" data-page="waiver">
+                <span class="nav-icon">🏷️</span> Waiver
+            </div>
+            <div class="nav-item" data-page="clearance">
+                <span class="nav-icon">✅</span> Registration/Exam Clearance
+            </div>
+            <div class="nav-item" data-page="courses">
+                <span class="nav-icon">📚</span> Registered Course
+            </div>
+            <div class="nav-item" data-page="result">
+                <span class="nav-icon">🎓</span> Result
+            </div>
+            <div class="nav-item" data-page="routine">
+                <span class="nav-icon">🗓️</span> Routine
+            </div>
+            <div class="nav-item" data-page="liveresult">
+                <span class="nav-icon">🔴</span> Live Result
+            </div>
+            <div class="nav-item" data-page="evaluation">
+                <span class="nav-icon">⭐</span> Teaching Evaluation
+            </div>
+            <div class="nav-item" data-page="convocation">
+                <span class="nav-icon">🎓</span> Convocation Apply
+            </div>
+            <div class="nav-item" data-page="transport">
+                <span class="nav-icon">🚌</span> Transport Card Apply
+            </div>
+            <div class="nav-item has-sub" data-sub="scholarship-sub">
+                <span class="nav-icon">🏅</span> Scholarship
+                <span class="nav-arrow">›</span>
+            </div>
+            <div class="nav-sub" id="scholarship-sub">
+                <div class="nav-item" data-page="scholarship-apply"><span class="nav-icon">📝</span> Apply</div>
+                <div class="nav-item" data-page="scholarship-status"><span class="nav-icon">📋</span> Status</div>
+            </div>
+            <div class="nav-item has-sub" data-sub="cert-sub">
+                <span class="nav-icon">📜</span> Certificate & Transcript
+                <span class="nav-arrow">›</span>
+            </div>
+            <div class="nav-sub" id="cert-sub">
+                <div class="nav-item" data-page="cert-apply"><span class="nav-icon">📝</span> Apply</div>
+                <div class="nav-item" data-page="cert-status"><span class="nav-icon">📋</span> Status</div>
+            </div>
+            <div class="nav-item has-sub" data-sub="learning-sub">
+                <span class="nav-icon">🌐</span> Learning Resources
+                <span class="nav-arrow">›</span>
+            </div>
+            <div class="nav-sub" id="learning-sub">
+                <div class="nav-item" data-page="learning-lib"><span class="nav-icon">📖</span> Library</div>
+                <div class="nav-item" data-page="learning-videos"><span class="nav-icon">🎥</span> Video Lectures</div>
+            </div>
+            <div class="nav-item has-sub" data-sub="services-sub">
+                <span class="nav-icon">🛎️</span> Student Services
+                <span class="nav-arrow">›</span>
+            </div>
+            <div class="nav-sub" id="services-sub">
+                <div class="nav-item" data-page="services-health"><span class="nav-icon">🏥</span> Health</div>
+                <div class="nav-item" data-page="services-clubs"><span class="nav-icon">🎭</span> Clubs</div>
+            </div>
+            <div class="nav-item" data-page="logout" id="logoutBtn">
+                <span class="nav-icon">🚪</span> Logout
+            </div>
+        </nav>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <span style="font-size:15px;font-weight:600;color:var(--navy)" id="pageTitle">Dashboard</span>
+        </div>
+        <div class="topbar-right">
+            <div class="user-info">
+                <div class="name">Md. Neamat Ullah</div>
+                <div class="id">0242310005101633</div>
+            </div>
+            <div class="user-avatar">N</div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- ── DASHBOARD ── -->
+        <div class="page active" id="page-dashboard">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Student Portal</p>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card" onclick="showPage('payment')">
+                    <div class="label">Total Payable</div>
+                    <div class="value">766,700.00</div>
+                </div>
+                <div class="stat-card green" onclick="showPage('payment')">
+                    <div class="label">Total Paid</div>
+                    <div class="value">766,705.00</div>
+                </div>
+                <div class="stat-card red" onclick="showPage('payment')">
+                    <div class="label">Total Due</div>
+                    <div class="value">-5.00</div>
+                </div>
+                <div class="stat-card gold" onclick="showPage('payment')">
+                    <div class="label">Total Other</div>
+                    <div class="value">25,780.00</div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">🗓️ Today's Routine — <span id="todayDay" style="color:var(--accent)"></span></div>
+                <div id="todayRoutine"></div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-title">📈 Semester Wise CGPA Performance</div>
+                <div class="chart-wrap">
+                    <canvas id="cgpaChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── STUDENT PROFILE ── -->
+        <div class="page" id="page-profile">
+            <div class="page-header">
+                <h1>Student Profile</h1>
+                <p>Personal & Academic Information</p>
+            </div>
+            <div class="profile-header">
+                <div class="profile-avatar">N</div>
+                <div class="profile-info">
+                    <div class="pname">Md. Neamat Ullah</div>
+                    <div class="pid">ID: 0242310005101633</div>
+                    <div class="pdept">Department of Computer Science & Engineering</div>
+                </div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">📋 Personal Information</div>
+                <div class="info-grid">
+                    <div class="info-item"><label>Full Name</label>
+                        <p>Md. Neamat Ullah</p>
+                    </div>
+                    <div class="info-item"><label>Student ID</label>
+                        <p style="font-family:'JetBrains Mono',monospace">0242310005101633</p>
+                    </div>
+                    <div class="info-item"><label>Program</label>
+                        <p>B.Sc. in Computer Science & Engineering</p>
+                    </div>
+                    <div class="info-item"><label>Batch</label>
+                        <p>Spring 2023</p>
+                    </div>
+                    <div class="info-item"><label>Email</label>
+                        <p>neamat@diu.edu.bd</p>
+                    </div>
+                    <div class="info-item"><label>Mobile</label>
+                        <p>+880 1700-000000</p>
+                    </div>
+                    <div class="info-item"><label>Gender</label>
+                        <p>Male</p>
+                    </div>
+                    <div class="info-item"><label>Blood Group</label>
+                        <p>A+</p>
+                    </div>
+                    <div class="info-item"><label>Campus</label>
+                        <p>Permanent Campus, Birulia</p>
+                    </div>
+                    <div class="info-item"><label>Current CGPA</label>
+                        <p style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace">3.35</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── PAYMENT LEDGER ── -->
+        <div class="page" id="page-payment">
+            <div class="page-header">
+                <h1>Payment Ledger</h1>
+                <p>All payment transactions</p>
+            </div>
+            <div class="section-card">
+                <div class="stat-grid" style="margin-bottom:0">
+                    <div class="stat-card">
+                        <div class="label">Total Payable</div>
+                        <div class="value">766,700.00</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="label">Total Paid</div>
+                        <div class="value">766,705.00</div>
+                    </div>
+                    <div class="stat-card red">
+                        <div class="label">Total Due</div>
+                        <div class="value">-5.00</div>
+                    </div>
+                    <div class="stat-card gold">
+                        <div class="label">Total Other</div>
+                        <div class="value">25,780.00</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">💳 Transaction History</div>
+                <div style="overflow-x:auto">
+                    <table class="payment-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Semester</th>
+                                <th>Description</th>
+                                <th>Amount (BDT)</th>
+                                <th>Paid</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── WAIVER ── -->
+        <div class="page" id="page-waiver">
+            <div class="page-header">
+                <h1>Waiver Information</h1>
+                <p>Scholarship & fee waiver details</p>
+            </div>
+            <div class="section-card">
+                <div class="section-title">🏷️ Waiver Summary</div>
+                <div class="waiver-stat"><span class="wlabel">Merit Scholarship Waiver</span><span class="wvalue">35%</span></div>
+                <div class="waiver-stat"><span class="wlabel">Total Waived Amount</span><span class="wvalue">114,900.00 BDT</span></div>
+                <div class="waiver-stat"><span class="wlabel">Waiver Applied Since</span><span class="wvalue">Spring 2024</span></div>
+                <div class="waiver-stat"><span class="wlabel">Waiver Status</span><span><span class="badge badge-green">Active</span></span>
+                </div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">📋 Waiver History</div>
+                <table class="result-table" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Type</th>
+                            <th>Percentage</th>
+                            <th>Amount Waived</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Spring 2023</td>
+                            <td>—</td>
+                            <td>0%</td>
+                            <td>0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Fall 2023</td>
+                            <td>Merit</td>
+                            <td>35%</td>
+                            <td>19,150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Spring 2024</td>
+                            <td>Merit</td>
+                            <td>35%</td>
+                            <td>19,150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Fall 2024</td>
+                            <td>Merit</td>
+                            <td>35%</td>
+                            <td>19,150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Spring 2025</td>
+                            <td>Merit</td>
+                            <td>35%</td>
+                            <td>19,150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Summer 2025</td>
+                            <td>Merit</td>
+                            <td>35%</td>
+                            <td>19,150.00</td>
+                        </tr>
+                        <tr>
+                            <td>Fall 2025</td>
+                            <td>Merit</td>
+                            <td>35%</td>
+                            <td>19,150.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── CLEARANCE ── -->
+        <div class="page" id="page-clearance">
+            <div class="page-header">
+                <h1>Registration / Exam Clearance</h1>
+                <p>Clearance status per semester</p>
+            </div>
+            <div class="section-card">
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="clearance-reg">Registration</button>
+                    <button class="tab-btn" data-tab="clearance-exam">Exam</button>
+                </div>
+                <div class="tab-panel active" id="clearance-reg">
+                    <table class="result-table" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Semester</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Spring 2023</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Jan 10, 2023</td>
+                                <td>Auto</td>
+                            </tr>
+                            <tr>
+                                <td>Fall 2023</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Jul 12, 2023</td>
+                                <td>Auto</td>
+                            </tr>
+                            <tr>
+                                <td>Spring 2024</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Jan 8, 2024</td>
+                                <td>Auto</td>
+                            </tr>
+                            <tr>
+                                <td>Fall 2024</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Jul 10, 2024</td>
+                                <td>Auto</td>
+                            </tr>
+                            <tr>
+                                <td>Spring 2025</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Jan 9, 2025</td>
+                                <td>Auto</td>
+                            </tr>
+                            <tr>
+                                <td>Fall 2025</td>
+                                <td><span class="badge badge-blue">Pending</span></td>
+                                <td>—</td>
+                                <td>Due payment check</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-panel" id="clearance-exam">
+                    <table class="result-table" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Semester</th>
+                                <th>Status</th>
+                                <th>Exam Type</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Spring 2023</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Final</td>
+                                <td>Apr 2023</td>
+                            </tr>
+                            <tr>
+                                <td>Fall 2023</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Final</td>
+                                <td>Nov 2023</td>
+                            </tr>
+                            <tr>
+                                <td>Spring 2024</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Final</td>
+                                <td>Apr 2024</td>
+                            </tr>
+                            <tr>
+                                <td>Fall 2024</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Final</td>
+                                <td>Nov 2024</td>
+                            </tr>
+                            <tr>
+                                <td>Spring 2025</td>
+                                <td><span class="badge badge-green">Cleared</span></td>
+                                <td>Final</td>
+                                <td>Apr 2025</td>
+                            </tr>
+                            <tr>
+                                <td>Fall 2025</td>
+                                <td><span class="badge badge-purple">Upcoming</span></td>
+                                <td>Final</td>
+                                <td>Nov 2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── REGISTERED COURSES ── -->
+        <div class="page" id="page-courses">
+            <div class="page-header">
+                <h1>Registered Courses</h1>
+                <p>Fall 2025 — Currently enrolled</p>
+            </div>
+            <div class="section-card">
+                <div class="course-grid" id="courseGrid"></div>
+            </div>
+        </div>
+
+        <!-- ── RESULT ── -->
+        <div class="page" id="page-result">
+            <div class="page-header">
+                <h1>Semester Results</h1>
+                <p>Academic performance history</p>
+            </div>
+            <div class="section-card">
+                <div class="tab-bar" id="resultTabs"></div>
+                <div id="resultPanels"></div>
+            </div>
+        </div>
+
+        <!-- ── ROUTINE ── -->
+        <div class="page" id="page-routine">
+            <div class="page-header">
+                <h1>Class Routine</h1>
+                <p>Fall 2025 Weekly Schedule</p>
+            </div>
+            <div class="section-card">
+                <div class="tab-bar" id="routineTabs">
+                    <button class="tab-btn" data-rtab="Sunday">Sun</button>
+                    <button class="tab-btn" data-rtab="Monday">Mon</button>
+                    <button class="tab-btn" data-rtab="Tuesday">Tue</button>
+                    <button class="tab-btn" data-rtab="Wednesday">Wed</button>
+                    <button class="tab-btn" data-rtab="Thursday">Thu</button>
+                </div>
+                <div id="routineContent"></div>
+            </div>
+        </div>
+
+        <!-- ── LIVE RESULT ── -->
+        <div class="page" id="page-liveresult">
+            <div class="page-header">
+                <h1>Live Result <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+                </h1>
+                <p>Real-time exam results as they're published</p>
+            </div>
+            <div class="section-card">
+                <div class="section-title">🔴 Currently Publishing — Fall 2025</div>
+                <table class="result-table" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Credit</th>
+                            <th>Grade</th>
+                            <th>Points</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liveResultBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── TEACHING EVALUATION ── -->
+        <div class="page" id="page-evaluation">
+            <div class="page-header">
+                <h1>Teaching Evaluation</h1>
+                <p>Rate your teachers for Fall 2025</p>
+            </div>
+            <div id="evalCards"></div>
+        </div>
+
+        <!-- ── CONVOCATION ── -->
+        <div class="page" id="page-convocation">
+            <div class="page-header">
+                <h1>Convocation Apply</h1>
+                <p>Apply for convocation ceremony</p>
+            </div>
+            <div class="section-card">
+                <div class="section-title">🎓 Convocation Application Form</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="form-group"><label>Full Name (as on certificate)</label><input type="text" value="Md. Neamat Ullah"></div>
+                    <div class="form-group"><label>Student ID</label><input type="text" value="0242310005101633" readonly></div>
+                    <div class="form-group"><label>Program</label><input type="text" value="B.Sc. in CSE" readonly></div>
+                    <div class="form-group"><label>Passing Semester</label><input type="text" value="Fall 2025"></div>
+                    <div class="form-group"><label>Convocation Year</label><select><option>2026</option><option>2027</option></select></div>
+                    <div class="form-group"><label>Payment Method</label><select><option>Online Payment</option><option>Bank Deposit</option></select></div>
+                </div>
+                <div class="form-group"><label>Remarks</label><textarea rows="3" placeholder="Any additional remarks..."></textarea></div>
+                <button class="btn-primary" onclick="toast('Convocation application submitted successfully!')">Submit Application</button>
+            </div>
+        </div>
+
+        <!-- ── TRANSPORT ── -->
+        <div class="page" id="page-transport">
+            <div class="page-header">
+                <h1>Transport Card Apply</h1>
+                <p>Apply for university transport service</p>
+            </div>
+            <div class="section-card">
+                <div class="section-title">🚌 Transport Card Application</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="form-group"><label>Student Name</label><input type="text" value="Md. Neamat Ullah"></div>
+                    <div class="form-group"><label>Student ID</label><input type="text" value="0242310005101633" readonly></div>
+                    <div class="form-group"><label>Route</label>
+                        <select>
+            <option>Mirpur – Campus</option>
+            <option>Dhanmondi – Campus</option>
+            <option>Uttara – Campus</option>
+            <option>Gulshan – Campus</option>
+          </select>
+                    </div>
+                    <div class="form-group"><label>Semester</label><select><option>Fall 2025</option><option>Spring 2026</option></select></div>
+                </div>
+                <button class="btn-primary" onclick="toast('Transport card application submitted!')">Apply for Transport Card</button>
+            </div>
+        </div>
+
+        <!-- ── SCHOLARSHIP ── -->
+        <div class="page" id="page-scholarship-apply">
+            <div class="page-header">
+                <h1>Scholarship Application</h1>
+            </div>
+            <div class="section-card">
+                <div class="section-title">🏅 Apply for Scholarship</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="form-group"><label>Scholarship Type</label>
+                        <select><option>Merit Based</option><option>Need Based</option><option>Sports</option><option>Cultural</option></select>
+                    </div>
+                    <div class="form-group"><label>Semester</label><select><option>Fall 2025</option><option>Spring 2026</option></select></div>
+                    <div class="form-group"><label>Current CGPA</label><input type="text" value="3.35" readonly></div>
+                    <div class="form-group"><label>Contact No.</label><input type="text" value="+880 1700-000000"></div>
+                </div>
+                <div class="form-group"><label>Supporting Statement</label><textarea rows="4" placeholder="Explain why you deserve this scholarship..."></textarea></div>
+                <button class="btn-primary" onclick="toast('Scholarship application submitted!')">Submit</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-scholarship-status">
+            <div class="page-header">
+                <h1>Scholarship Status</h1>
+            </div>
+            <div class="section-card">
+                <table class="result-table" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Type</th>
+                            <th>Applied</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fall 2023</td>
+                            <td>Merit</td>
+                            <td>Jul 20, 2023</td>
+                            <td><span class="badge badge-green">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td>Spring 2024</td>
+                            <td>Merit</td>
+                            <td>Jan 15, 2024</td>
+                            <td><span class="badge badge-green">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td>Fall 2025</td>
+                            <td>Merit</td>
+                            <td>Aug 2, 2025</td>
+                            <td><span class="badge badge-blue">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── CERTIFICATE ── -->
+        <div class="page" id="page-cert-apply">
+            <div class="page-header">
+                <h1>Certificate & Transcript Apply</h1>
+            </div>
+            <div class="section-card">
+                <div class="section-title">📜 Apply for Certificate / Transcript</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="form-group"><label>Document Type</label>
+                        <select><option>Transcript</option><option>Certificate</option><option>Grade Sheet</option></select>
+                    </div>
+                    <div class="form-group"><label>No. of Copies</label><input type="number" value="1" min="1" max="10"></div>
+                    <div class="form-group"><label>Purpose</label><input type="text" placeholder="e.g. Job application, Higher study"></div>
+                    <div class="form-group"><label>Delivery Method</label>
+                        <select><option>Pickup</option><option>Courier</option></select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="toast('Document application submitted!')">Submit Application</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-cert-status">
+            <div class="page-header">
+                <h1>Certificate Status</h1>
+            </div>
+            <div class="section-card">
+                <table class="result-table" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Ref</th>
+                            <th>Type</th>
+                            <th>Applied</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#DOC-2401</td>
+                            <td>Transcript</td>
+                            <td>Feb 10, 2024</td>
+                            <td><span class="badge badge-green">Delivered</span></td>
+                        </tr>
+                        <tr>
+                            <td>#DOC-2502</td>
+                            <td>Grade Sheet</td>
+                            <td>Mar 5, 2025</td>
+                            <td><span class="badge badge-blue">Processing</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── LEARNING RESOURCES ── -->
+        <div class="page" id="page-learning-lib">
+            <div class="page-header">
+                <h1>Library Resources</h1>
+            </div>
+            <div class="section-card">
+                <div class="section-title">📖 Digital Library Access</div>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="ccode">IEEE Xplore</div>
+                        <div class="cname">Research Papers & Journals</div>
+                        <div class="cmeta">Access to 5M+ documents</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">DIU e-Library</div>
+                        <div class="cname">University Digital Library</div>
+                        <div class="cmeta">Textbooks & references</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">Springer</div>
+                        <div class="cname">Springer Academic Publications</div>
+                        <div class="cmeta">Journals & eBooks</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">JSTOR</div>
+                        <div class="cname">Academic Archive</div>
+                        <div class="cmeta">Historical publications</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page-learning-videos">
+            <div class="page-header">
+                <h1>Video Lectures</h1>
+            </div>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="ccode">CSE101</div>
+                        <div class="cname">Introduction to Programming</div>
+                        <div class="cmeta">24 videos • Dr. Rahman</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">CSE201</div>
+                        <div class="cname">Data Structures</div>
+                        <div class="cmeta">30 videos • Prof. Ahmed</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">CSE301</div>
+                        <div class="cname">Algorithms</div>
+                        <div class="cmeta">28 videos • Dr. Islam</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">CSE401</div>
+                        <div class="cname">Machine Learning</div>
+                        <div class="cmeta">20 videos • Prof. Hasan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── STUDENT SERVICES ── -->
+        <div class="page" id="page-services-health">
+            <div class="page-header">
+                <h1>Health Services</h1>
+            </div>
+            <div class="section-card">
+                <div class="section-title">🏥 Medical Center</div>
+                <div class="info-grid">
+                    <div class="info-item"><label>Location</label>
+                        <p>Medical Center, Ground Floor, Admin Building</p>
+                    </div>
+                    <div class="info-item"><label>Hours</label>
+                        <p>Sat–Thu: 9 AM – 5 PM</p>
+                    </div>
+                    <div class="info-item"><label>Contact</label>
+                        <p>+880 2-9138234</p>
+                    </div>
+                    <div class="info-item"><label>Emergency</label>
+                        <p>+880 1700-000911</p>
+                    </div>
+                </div>
+                <div style="margin-top:20px"><button class="btn-primary" onclick="toast('Appointment booked for tomorrow 10:00 AM')">Book Appointment</button></div>
+            </div>
+        </div>
+
+        <div class="page" id="page-services-clubs">
+            <div class="page-header">
+                <h1>Student Clubs</h1>
+            </div>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="ccode">DIU CPC</div>
+                        <div class="cname">Competitive Programming Club</div>
+                        <div class="cmeta">120 members</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">DIU RC</div>
+                        <div class="cname">Robotics Club</div>
+                        <div class="cmeta">85 members</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">DIU DC</div>
+                        <div class="cname">Debating Club</div>
+                        <div class="cmeta">60 members</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="ccode">DIU SC</div>
+                        <div class="cname">Sports Club</div>
+                        <div class="cmeta">200 members</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="portal-footer">2026 © — Developed by MD Neamat Ullah</div>
+    </main>
+
+    <div id="toast"></div>
+
+    <script>
+        /* ── DATA ── */
+        const semesterData = {
+            labels: ['Spring 2023', 'Fall 2023', 'Spring 2024', 'Fall 2024', 'Spring 2025', 'Summer 2025', 'Fall 2025'],
+            cgpa: [3.92, 3.30, 3.58, 3.11, 3.26, 3.72, 3.35]
+        };
+
+        const routineData = {
+            Sunday: [{
+                time: '08:00–09:30',
+                code: 'CSE421',
+                name: 'Compiler Design',
+                room: 'AB5-401',
+                teacher: 'Dr. Hasan'
+            }, {
+                time: '10:00–11:30',
+                code: 'CSE431',
+                name: 'AI & ML',
+                room: 'AB3-201',
+                teacher: 'Prof. Islam'
+            }, ],
+            Monday: [],
+            Tuesday: [{
+                time: '08:00–09:30',
+                code: 'CSE451',
+                name: 'Software Engineering',
+                room: 'AB2-301',
+                teacher: 'Dr. Karim'
+            }, {
+                time: '11:30–13:00',
+                code: 'CSE461',
+                name: 'Computer Networks',
+                room: 'AB4-102',
+                teacher: 'Prof. Alam'
+            }, {
+                time: '14:00–15:30',
+                code: 'CSE471L',
+                name: 'ML Lab',
+                room: 'Lab-03',
+                teacher: 'Prof. Islam'
+            }, ],
+            Wednesday: [{
+                time: '08:00–09:30',
+                code: 'CSE421',
+                name: 'Compiler Design',
+                room: 'AB5-401',
+                teacher: 'Dr. Hasan'
+            }, ],
+            Thursday: [{
+                time: '10:00–11:30',
+                code: 'CSE461',
+                name: 'Computer Networks',
+                room: 'AB4-102',
+                teacher: 'Prof. Alam'
+            }, {
+                time: '13:00–14:30',
+                code: 'CSE451',
+                name: 'Software Engineering',
+                room: 'AB2-301',
+                teacher: 'Dr. Karim'
+            }, ]
+        };
+
+        const coursesData = [{
+            code: 'CSE421',
+            name: 'Compiler Design',
+            credit: 3,
+            teacher: 'Dr. Hasan',
+            type: 'Theory'
+        }, {
+            code: 'CSE431',
+            name: 'Artificial Intelligence & ML',
+            credit: 3,
+            teacher: 'Prof. Islam',
+            type: 'Theory'
+        }, {
+            code: 'CSE451',
+            name: 'Software Engineering',
+            credit: 3,
+            teacher: 'Dr. Karim',
+            type: 'Theory'
+        }, {
+            code: 'CSE461',
+            name: 'Computer Networks',
+            credit: 3,
+            teacher: 'Prof. Alam',
+            type: 'Theory'
+        }, {
+            code: 'CSE471L',
+            name: 'Machine Learning Lab',
+            credit: 1.5,
+            teacher: 'Prof. Islam',
+            type: 'Lab'
+        }, {
+            code: 'CSE481',
+            name: 'Thesis / Project',
+            credit: 3,
+            teacher: 'Dr. Rahman',
+            type: 'Project'
+        }, ];
+
+        const resultData = {
+            'Spring 2023': [{
+                code: 'CSE101',
+                name: 'Intro to Programming',
+                credit: 3,
+                grade: 'A+',
+                points: 4.00
+            }, {
+                code: 'MAT101',
+                name: 'Calculus',
+                credit: 3,
+                grade: 'B+',
+                points: 3.25
+            }, {
+                code: 'PHY101',
+                name: 'Physics',
+                credit: 3,
+                grade: 'B',
+                points: 3.0
+            }, {
+                code: 'ENG101',
+                name: 'English',
+                credit: 3,
+                grade: 'B+',
+                points: 3.00
+            }],
+            'Fall 2023': [{
+                code: 'CSE201',
+                name: 'Data Structures',
+                credit: 3,
+                grade: 'A-',
+                points: 3.7
+            }, {
+                code: 'CSE211',
+                name: 'Digital Logic',
+                credit: 3,
+                grade: 'A',
+                points: 4.0
+            }, {
+                code: 'MAT201',
+                name: 'Linear Algebra',
+                credit: 3,
+                grade: 'A-',
+                points: 3.7
+            }, {
+                code: 'CSE221',
+                name: 'OOP',
+                credit: 3,
+                grade: 'A',
+                points: 4.0
+            }],
+            'Spring 2024': [{
+                code: 'CSE301',
+                name: 'Algorithms',
+                credit: 3,
+                grade: 'A-',
+                points: 3.7
+            }, {
+                code: 'CSE311',
+                name: 'OS',
+                credit: 3,
+                grade: 'B+',
+                points: 3.3
+            }, {
+                code: 'CSE321',
+                name: 'Database',
+                credit: 3,
+                grade: 'A-',
+                points: 3.7
+            }, {
+                code: 'CSE331',
+                name: 'Computer Architecture',
+                credit: 3,
+                grade: 'B+',
+                points: 3.3
+            }],
+            'Fall 2024': [{
+                code: 'CSE401',
+                name: 'Software Eng',
+                credit: 3,
+                grade: 'A',
+                points: 4.0
+            }, {
+                code: 'CSE411',
+                name: 'Computer Graphics',
+                credit: 3,
+                grade: 'B+',
+                points: 3.3
+            }, {
+                code: 'CSE421',
+                name: 'Compiler Design',
+                credit: 3,
+                grade: 'A-',
+                points: 3.7
+            }, {
+                code: 'CSE431',
+                name: 'AI',
+                credit: 3,
+                grade: 'B+',
+                points: 3.3
+            }],
+            'Spring 2025': [{
+                code: 'CSE501',
+                name: 'Cloud Computing',
+                credit: 3,
+                grade: 'A',
+                points: 4.0
+            }, {
+                code: 'CSE511',
+                name: 'Cybersecurity',
+                credit: 3,
+                grade: 'A-',
+                points: 3.7
+            }, {
+                code: 'CSE521',
+                name: 'Big Data',
+                credit: 3,
+                grade: 'B+',
+                points: 3.3
+            }, {
+                code: 'CSE531L',
+                name: 'DevOps Lab',
+                credit: 1.5,
+                grade: 'A',
+                points: 4.0
+            }],
+            'Summer 2025': [{
+                code: 'CSE599',
+                name: 'Internship',
+                credit: 3,
+                grade: 'B+',
+                points: 3.3
+            }],
+            'Fall 2025': [{
+                code: 'CSE421',
+                name: 'Compiler Design',
+                credit: 3,
+                grade: 'A+',
+                points: 4.00
+            }, {
+                code: 'CSE431',
+                name: 'AI & ML',
+                credit: 3,
+                grade: 'A',
+                points: 3.75
+            }, {
+                code: 'CSE451',
+                name: 'Software Engineering',
+                credit: 3,
+                grade: 'A-',
+                points: 3.50
+            }, {
+                code: 'CSE461',
+                name: 'Computer Networks',
+                credit: 3,
+                grade: 'A+',
+                points: 4.00
+            }]
+        };
+
+        const paymentData = [{
+            sem: 'Spring 2023',
+            desc: 'Tuition Fee',
+            amount: '109,430.00',
+            paid: '109,430.00',
+            status: 'Paid'
+        }, {
+            sem: 'Fall 2023',
+            desc: 'Tuition Fee',
+            amount: '127,667.00',
+            paid: '127,667.00',
+            status: 'Paid'
+        }, {
+            sem: 'Spring 2024',
+            desc: 'Tuition Fee',
+            amount: '127,667.00',
+            paid: '127,667.00',
+            status: 'Paid'
+        }, {
+            sem: 'Fall 2024',
+            desc: 'Tuition Fee',
+            amount: '127,667.00',
+            paid: '127,667.00',
+            status: 'Paid'
+        }, {
+            sem: 'Spring 2025',
+            desc: 'Tuition Fee',
+            amount: '127,667.00',
+            paid: '127,667.00',
+            status: 'Paid'
+        }, {
+            sem: 'Summer 2025',
+            desc: 'Tuition Fee',
+            amount: '54,862.00',
+            paid: '54,862.00',
+            status: 'Paid'
+        }, {
+            sem: 'Fall 2025',
+            desc: 'Tuition Fee',
+            amount: '91,700.00',
+            paid: '91,705.00',
+            status: 'Overpaid'
+        }, ];
+
+        /* ── CHART ── */
+        let cgpaChartInst = null;
+
+        function initCGPAChart() {
+            const ctx = document.getElementById('cgpaChart');
+            if (!ctx) return;
+            if (cgpaChartInst) {
+                cgpaChartInst.destroy();
+            }
+            const colors = ['#93c5fd', '#f9a8d4', '#6ee7b7', '#c4b5fd', '#d8b4fe', '#fca5a5', '#818cf8'];
+            cgpaChartInst = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: semesterData.labels,
+                    datasets: [{
+                        label: 'CGPA',
+                        data: semesterData.cgpa,
+                        backgroundColor: colors,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ' CGPA: ' + ctx.raw.toFixed(2)
+                            }
+                        },
+                        datalabels: false
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 4.0,
+                            grid: {
+                                color: '#e2e8f0'
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'JetBrains Mono'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Outfit',
+                                    size: 11
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        /* ── NAVIGATION ── */
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item[data-page]').forEach(n => n.classList.remove('active'));
+
+            const page = document.getElementById('page-' + pageId);
+            if (page) page.classList.add('active');
+
+            const navItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+            if (navItem) navItem.classList.add('active');
+
+            const titles = {
+                dashboard: 'Dashboard',
+                profile: 'Student Profile',
+                payment: 'Payment Ledger',
+                waiver: 'Waiver',
+                clearance: 'Registration/Exam Clearance',
+                courses: 'Registered Course',
+                result: 'Result',
+                routine: 'Routine',
+                liveresult: 'Live Result',
+                evaluation: 'Teaching Evaluation',
+                convocation: 'Convocation Apply',
+                transport: 'Transport Card Apply',
+                'scholarship-apply': 'Scholarship Apply',
+                'scholarship-status': 'Scholarship Status',
+                'cert-apply': 'Certificate Apply',
+                'cert-status': 'Certificate Status',
+                'learning-lib': 'Library',
+                'learning-videos': 'Video Lectures',
+                'services-health': 'Health Services',
+                'services-clubs': 'Student Clubs',
+            };
+            document.getElementById('pageTitle').textContent = titles[pageId] || pageId;
+
+            if (pageId === 'dashboard') setTimeout(initCGPAChart, 50);
+            if (pageId === 'result') buildResult();
+            if (pageId === 'routine') buildRoutine();
+            if (pageId === 'courses') buildCourses();
+            if (pageId === 'payment') buildPayment();
+            if (pageId === 'liveresult') buildLiveResult();
+            if (pageId === 'evaluation') buildEval();
+            if (pageId === 'logout') {
+                toast('Logging out...');
+                setTimeout(() => showPage('dashboard'), 1200);
+                return;
+            }
+        }
+
+        /* ── SIDEBAR NAV ── */
+        document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+            item.addEventListener('click', () => {
+                showPage(item.dataset.page);
+            });
+        });
+        document.querySelectorAll('.nav-item.has-sub').forEach(item => {
+            item.addEventListener('click', () => {
+                const sub = document.getElementById(item.dataset.sub);
+                if (!sub) return;
+                const open = sub.classList.toggle('open');
+                item.classList.toggle('open', open);
+            });
+        });
+
+        /* ── MENU TOGGLE ── */
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        /* ── TODAY ROUTINE ── */
+        function buildTodayRoutine() {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const today = days[new Date().getDay()];
+            document.getElementById('todayDay').textContent = today;
+            const classes = routineData[today] || [];
+            const el = document.getElementById('todayRoutine');
+            if (!classes.length) {
+                el.innerHTML = '<div class="routine-empty">No routine available for today.</div>';
+                return;
+            }
+            el.innerHTML = `<table class="routine-table">
+    <thead><tr><th>Time</th><th>Course Code</th><th>Course Name</th><th>Room</th><th>Teacher</th></tr></thead>
+    <tbody>${classes.map(c=>`<tr>
+      <td><span class="badge badge-blue">${c.time}</span></td>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--navy)">${c.code}</span></td>
+      <td>${c.name}</td><td>${c.room}</td><td>${c.teacher}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+/* ── RESULT ── */
+function buildResult() {
+  const sems = Object.keys(resultData);
+  const tabBar = document.getElementById('resultTabs');
+  const panels = document.getElementById('resultPanels');
+  if (tabBar.children.length) return;
+  tabBar.innerHTML = sems.map((s,i) => `<button class="tab-btn${i===0?' active':''}" data-rtab="${s}">${s}</button>`).join('');
+  panels.innerHTML = sems.map((s,i) => {
+    const rows = resultData[s];
+    const totalCredit = rows.reduce((a,r)=>a+(typeof r.credit==='number'?r.credit:0),0);
+    const earned = rows.reduce((a,r)=>a+(typeof r.points==='number'?r.credit*r.points:0),0);
+    const gpa = totalCredit ? (earned/totalCredit).toFixed(2) : '—';
+    return `<div class="tab-panel${i===0?' active':''}" id="result-${s.replace(/\s/g,'-')}">
+      <table class="result-table" style="width:100%">
+        <thead><tr><th>Code</th><th>Course</th><th>Credit</th><th>Grade</th><th>Points</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)">${r.code}</td>
+          <td>${r.name}</td><td>${r.credit}</td>
+          <td><span class="badge badge-${r.grade==='A'||r.grade==='A-'?'green':r.grade.startsWith('B')?'blue':'purple'}">${r.grade}</span></td>
+          <td class="gpa-chip">${typeof r.points==='number'?r.points.toFixed(2):r.points}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div style="margin-top:14px;text-align:right;font-size:14px;color:var(--text-muted)">
+        Semester GPA: <strong style="color:var(--navy);font-family:'JetBrains Mono',monospace;font-size:16px">${gpa}</strong>
+      </div>
+    </div>`;
+  }).join('');
+
+  tabBar.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBar.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      panels.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      const id = 'result-' + btn.dataset.rtab.replace(/\s/g,'-');
+      document.getElementById(id)?.classList.add('active');
+    });
+  });
+}
+
+/* ── ROUTINE PAGE ── */
+function buildRoutine() {
+  const tabBar = document.getElementById('routineTabs');
+  const content = document.getElementById('routineContent');
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday'];
+  const todayIdx = ['Sunday','Monday','Tuesday','Wednesday','Thursday'].indexOf(
+    ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]
+  );
+  const activeDay = todayIdx >= 0 ? days[todayIdx] : days[0];
+
+  function show(day) {
+    tabBar.querySelectorAll('.tab-btn').forEach(b=>{
+      b.classList.toggle('active', b.dataset.rtab===day);
+    });
+    const classes = routineData[day]||[];
+    if (!classes.length) { content.innerHTML='<div class="routine-empty">No classes scheduled.</div>'; return; }
+    content.innerHTML = `<table class="routine-table">
+      <thead><tr><th>Time</th><th>Code</th><th>Course</th><th>Room</th><th>Teacher</th></tr></thead>
+      <tbody>${classes.map(c=>`<tr>
+        <td><span class="badge badge-blue">${c.time}</span></td>
+        <td style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--navy)">${c.code}</td>
+        <td>${c.name}</td><td>${c.room}</td><td>${c.teacher}</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  }
+  tabBar.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => show(btn.dataset.rtab));
+  });
+  show(activeDay);
+}
+
+/* ── COURSES ── */
+function buildCourses() {
+  const grid = document.getElementById('courseGrid');
+  if (grid.children.length) return;
+  grid.innerHTML = coursesData.map(c=>`
+    <div class="course-card">
+      <div class="ccode">${c.code} • <span class="badge badge-${c.type==='Lab'?'purple':c.type==='Theory'?'blue':'green'}">${c.type}</span></div>
+      <div class="cname">${c.name}</div>
+      <div class="cmeta">Credits: ${c.credit} &nbsp;|&nbsp; ${c.teacher}</div>
+    </div>`).join('');
+}
+
+/* ── PAYMENT ── */
+function buildPayment() {
+  const tbody = document.getElementById('paymentTableBody');
+  if (tbody.children.length) return;
+  tbody.innerHTML = paymentData.map((p,i)=>`<tr>
+    <td>${i+1}</td><td>${p.sem}</td><td>${p.desc}</td>
+    <td style="font-family:'JetBrains Mono',monospace">${p.amount}</td>
+    <td style="font-family:'JetBrains Mono',monospace;color:var(--green)">${p.paid}</td>
+    <td><span class="badge badge-${p.status==='Paid'?'green':p.status==='Overpaid'?'blue':'red'}">${p.status}</span></td>
+  </tr>`).join('');
+}
+
+/* ── LIVE RESULT ── */
+function buildLiveResult() {
+  const tbody = document.getElementById('liveResultBody');
+  const liveData = [
+    {code:'CSE421',name:'Compiler Design',credit:3,grade:'A-',points:3.7,status:'Published'},
+    {code:'CSE431',name:'AI & ML',credit:3,grade:'—',points:'—',status:'Pending'},
+    {code:'CSE451',name:'Software Engineering',credit:3,grade:'—',points:'—',status:'Pending'},
+    {code:'CSE461',name:'Computer Networks',credit:3,grade:'—',points:'—',status:'Pending'},
+  ];
+  tbody.innerHTML = liveData.map(r=>`<tr>
+    <td style="font-family:'JetBrains Mono',monospace;color:var(--accent)">${r.code}</td>
+    <td>${r.name}</td><td>${r.credit}</td>
+    <td><strong>${r.grade}</strong></td>
+    <td>${typeof r.points==='number'?r.points.toFixed(2):r.points}</td>
+    <td><span class="badge badge-${r.status==='Published'?'green':'blue'}">${r.status}</span></td>
+  </tr>`).join('');
+}
+
+/* ── EVALUATION ── */
+function buildEval() {
+  const container = document.getElementById('evalCards');
+  if (container.children.length) return;
+  const courses = coursesData.slice(0,5);
+  container.innerHTML = courses.map(c=>`
+    <div class="section-card">
+      <div class="section-title" style="margin-bottom:12px">
+        <span>${c.name}</span>
+        <span style="font-size:12px;color:var(--text-muted);margin-left:auto">${c.teacher}</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        ${['Teaching Quality','Communication','Knowledge','Timeliness','Overall'].map(q=>`
+          <div style="flex:1;min-width:120px">
+            <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px">${q}</label>
+            <select style="width:100%;padding:6px 10px;border:1.5px solid var(--border);border-radius:6px;font-family:'Outfit',sans-serif;font-size:13px">
+              <option>5 - Excellent</option><option>4 - Good</option><option>3 - Average</option>
+              <option>2 - Below Avg</option><option>1 - Poor</option>
+            </select>
+          </div>`).join('')}
+      </div>
+      <button class="btn-primary" style="font-size:13px;padding:8px 18px" onclick="toast('Evaluation submitted for ${c.name}!')">Submit Evaluation</button>
+    </div>`).join('');
+}
+
+/* ── TABS ── */
+document.querySelectorAll('.tab-bar').forEach(bar => {
+  bar.addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn || !btn.dataset.tab) return;
+    const card = bar.closest('.section-card');
+    card.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    card.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    card.querySelector('#'+btn.dataset.tab)?.classList.add('active');
+  });
+});
+
+/* ── TOAST ── */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* ── INIT ── */
+buildTodayRoutine();
+initCGPAChart();
+    </script>
+</body>
+
+</html>
